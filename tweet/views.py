@@ -69,6 +69,13 @@ def register(request):
     return render(request,'registration/register.html',{'form':form})
 
 
+def search_tweets(request):
+    query = request.GET.get('q')
+    if query:
+        results = Tweet.objects.filter(text__icontains=query) 
+    else:
+        results = Tweet.objects.none()
+    return render(request, 'tweet_list.html', {'tweets': results, 'query': query})
 
     
 

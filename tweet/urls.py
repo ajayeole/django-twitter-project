@@ -1,7 +1,7 @@
 
 from django.urls import path
 from . import views
-from django.views.generic import RedirectView # Import this
+from django.views.generic import RedirectView
 
 
 urlpatterns = [
@@ -11,6 +11,7 @@ urlpatterns = [
     path("<int:tweet_id>/edit/", views.tweet_edit ,name='tweet_edit'),
     path("<int:tweet_id>/delete/", views.tweet_delete ,name='tweet_delete'),
     path("register/", views.register ,name='register'),
+    path('search/', views.search_tweets, name='search_tweets'),
     path('', RedirectView.as_view(url='tweet/', permanent=True)), 
 
 
